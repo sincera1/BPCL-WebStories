@@ -819,7 +819,7 @@ const handleCopyLink = async (): Promise<void> => {
                 </div>
               </div>
             ) : pagedDocs.length > 0 ? (
-              <Row className="g-4">
+               <Row className="g-4 row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 row-cols-xl-6">
                 {pagedDocs.map(
                   (doc, index) => {
                     // const thumbnailUrl =
@@ -828,12 +828,10 @@ const handleCopyLink = async (): Promise<void> => {
 return (
                       <div
                         key={index}
-                        className="col-md-2"
+                        className="col mb-4"
                       >
                         <div
-                          className={
-                            styles.card
-                          }
+                          className={`${styles.card} h-100`}
                           onClick={() =>
                             setSelectedFile(
                               `${window.location.origin}${doc.FileRef}`

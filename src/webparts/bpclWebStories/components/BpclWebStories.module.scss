@@ -1,5 +1,8 @@
- @import '~@fluentui/react/dist/sass/References.scss';
+@import "~@fluentui/react/dist/sass/References.scss";
 
+/* =========================================================
+   SHAREPOINT CANVAS
+========================================================= */
 :global(#workbenchPageContent),
 :global(.CanvasZone),
 :global(.ControlZone),
@@ -10,7 +13,6 @@
   padding: 0 !important;
   width: 100% !important;
   background: #f4f8fb !important;
-
   font-family:
     "Inter",
     system-ui,
@@ -27,12 +29,13 @@
    COMMON SECTION WRAPPER
 ========================================================= */
 .commonSectionstyle {
-  // padding: 5px;
   min-height: 100vh;
   background: #f4f8fb;
 }
 
-/* ===== MAIN WRAPPER ===== */
+/* =========================================================
+   MAIN WRAPPER AND CONTAINER
+========================================================= */
 .docFlipbook {
   overflow: hidden;
   padding: 1.5em;
@@ -43,66 +46,170 @@
   }
 }
 
-/* ===== CONTAINER ===== */
 .container {
+  width: 100%;
+  max-width: 100%;
   padding: 30px;
   min-height: 100vh;
+  box-sizing: border-box;
 }
 
-/* ===== CARD GRID ===== */
+/* =========================================================
+   RESPONSIVE CARD GRID
+   Recommended JSX:
+   <div className="row g-4"> ... </div>
+   Each card column:
+   col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2
+========================================================= */
 .cardGrid {
   display: flex;
   flex-wrap: wrap;
-  gap: 25px;
-  justify-content: left;
+  gap: 24px;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
 }
 
-/* ===== CARD DESIGN ===== */
+/* =========================================================
+   CARD DESIGN
+========================================================= */
 .card {
-  width: 220px;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
   cursor: pointer;
   border-radius: 15px;
   overflow: hidden;
-
   background: #fff;
   backdrop-filter: blur(10px);
-
-  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
 }
 
 .card:hover {
-  transform: translateY(-8px) scale(1.05);
-  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
 }
 
-/* ===== THUMBNAIL ===== */
-.thumbnail {
+/* =========================================================
+   THUMBNAIL PREVIEW
+========================================================= */
+.previewContainer {
+  position: relative;
   width: 100%;
-  // height: 180px;
-  object-fit: cover;
+  height: 190px;
+  flex-shrink: 0;
+  background: #f5f7fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-/* ===== TITLE ===== */
+.thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* =========================================================
+   SHARE BUTTON
+========================================================= */
+.shareBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(90deg, #012e7b, #0247aa);
+  color: #ffdc06;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.shareBtn:focus-visible {
+  outline: 2px solid #ffdc06;
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   CARD CONTENT, TITLE, AUTHOR AND DATE
+========================================================= */
+.content {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .title {
-  // padding: 12px;
-  font-size: 15px;
+  margin: 0 0 8px;
+  font-size: 13px;
   font-weight: 600;
-  color: #013396!important;
-  // text-align: center;
-  // white-space: nowrap;
+  color: #013396 !important;
   overflow: hidden;
   text-overflow: ellipsis;
-  // text-shadow: 0 2px 5px rgba(0,0,0,0.4);
   display: -webkit-box;
   -webkit-box-orient: vertical;
- 
-  line-clamp: 2;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   line-height: 22px;
 }
 
-/* ===== VIEWER ===== */
+.author {
+  font-size: 12px;
+  color: #666666;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+
+.date {
+  font-size: 12px;
+  color: #777777;
+}
+
+.description {
+  font-size: 13px;
+  color: #2d3a58;
+  margin-top: auto;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+.badge {
+  display: inline-flex;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 12px;
+  background: #e8f1ff;
+  color: #0056a4;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* =========================================================
+   VIEWER
+========================================================= */
 .viewerContainer {
   display: flex;
   justify-content: center;
@@ -110,126 +217,60 @@
   width: 100%;
   min-height: 100vh;
   padding: 20px;
+  box-sizing: border-box;
 }
 
-/* 🔥 MAIN VIEW */
 .viewerMain {
   width: 100%;
-  // height: 100vh;
+  min-width: 0;
   position: relative;
   overflow: hidden;
 }
 
-/* 🔥 CENTER FIX */
 .flipbookCenter {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100%;
-   margin-top: 60px;
+  margin-top: 60px;
   margin-bottom: 24px;
-  // padding-top: 120px;
 }
 
-/* 🔥 FLIPBOOK SIZE FIX (IMPORTANT) */
 .flipbookWrapper {
+  position: relative;
   width: 100%;
-  max-width: 1200px;   /* 🔥 bigger */
+  max-width: 1200px;
   margin: 0 auto;
-
-  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
   border-radius: 10px;
-
   transition: transform 0.3s ease;
   transform-origin: center center;
-
-  transform: scale(1.1); /* 🔥 default zoom */
+  transform: scale(1.05);
 }
 
-/* 🔥 REMOVE EXTRA SIDE SPACE FROM PAGEFLIP */
 .flipbookWrapper > div {
   margin: 0 auto !important;
 }
 
-/* =========================================================
-   PAPER DEPTH SHADOW
-========================================================= */
 .flipbookWrapper::after {
   content: "";
   position: absolute;
   inset: 0;
-
   border-radius: 6px;
-
   background: radial-gradient(
     ellipse at center,
     rgba(0, 0, 0, 0.08) 0%,
     rgba(0, 0, 0, 0.18) 100%
   );
-
   opacity: 0.35;
   pointer-events: none;
 }
-/* ===== TOOLBAR ===== */
-.toolbar {
-  position: absolute;
-  // top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
 
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
-
-  max-width: 95%;
-  padding: 8px 12px;
-
-  background: rgba(0,0,0,0.4);
-  backdrop-filter: blur(6px);
-  border-radius: 10px;
-}
-
-.toolbar button {
-  background: rgba(0, 0, 0, 0.7);
-  color: #fff;
-  border: none;
-
-  padding: 8px 12px;
-  border-radius: 6px;
-
-  font-size: 13px;
-  cursor: pointer;
-
-  white-space: nowrap;
-  min-width: 70px;
-  text-align: center;
-}
-
-.toolbar button:hover {
-  background: rgba(0, 0, 0, 0.9);
-}
-
-/* ===== FULLSCREEN ===== */
-.viewerContainer:fullscreen {
-  background: #000;
-}
-
-.pageInfo {
-  color: #fff;
-  font-weight: 600;
-  padding: 0 12px;
-
-  display: flex;
-  align-items: center;
-}
 .page {
   position: relative;
-  background: #fff;
+  background: #ffffff;
 }
 
-/* Center partition line */
 .page::after {
   content: "";
   position: absolute;
@@ -244,139 +285,84 @@
   );
   pointer-events: none;
 }
+
 .pageImage {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
+
 .noDataMessage {
   text-align: center;
   padding: 40px 20px;
   font-size: 16px;
-  color: #666;
+  color: #666666;
   font-weight: 500;
 }
-// /* ===== MOBILE ===== */
-// @media (max-width: 768px) {
-
-//   .container {
-//     padding: 10px;
-//   }
-
-//   .card {
-//     width: 45%;
-//   }
-
-//   .thumbnail {
-//     height: 140px;
-//   }
-
-//   .flipbookWrapper {
-//     max-width: 100%;
-//     transform: scale(1); /* 🔥 disable zoom on mobile */
-//   }
-
-//   .flipbookCenter {
-//     padding-top: 90px;
-//   }
-
-//   .toolbar {
-//     top: 5px;
-//     gap: 6px;
-//     padding: 6px;
-//   }
-
-//   .toolbar button {
-//     font-size: 12px;
-//     padding: 6px 8px;
-//     min-width: 60px;
-//   }
-// }
-
-// /* ===== SMALL DEVICES ===== */
-// @media (max-width: 480px) {
-
-//   .card {
-//     width: 100%;
-//   }
-
-//   .toolbar {
-//     flex-wrap: wrap;
-//   }
-
-//   .toolbar button {
-//     flex: 1 1 45%;
-//   }
-// }
-
-
-
-// Ajay mobile view code
 
 /* =========================================================
-   MOBILE
+   TOOLBAR AND PAGE INFO
 ========================================================= */
-@media (max-width: 768px) {
-  .card {
-    width: 45%;
-  }
-
-  .thumbnail {
-    height: 140px;
-  }
-
-  .flipbookWrapper {
-    max-width: 100%;
-  }
-
-  .toolbar {
-    top: 5px;
-    padding: 6px;
-    gap: 6px;
-  }
-
-  .toolbar button {
-    font-size: 12px;
-    padding: 6px 8px;
-    min-width: 60px;
-  }
-  //  .cardGrid {
-  //   grid-template-columns: repeat(2, 1fr);
-  // }
-
-  .previewContainer {
-    height: 220px;
-  }
+.toolbar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 95%;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
 }
 
-@media (max-width: 480px) {
-  .card {
-    width: 100%;
-  }
-
-  .toolbar button {
-    flex: 1 1 45%;
-  }
+.toolbar button {
+  background: rgba(0, 0, 0, 0.7);
+  color: #ffffff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: 70px;
+  text-align: center;
 }
 
-/***** blue banner *****/
+.toolbar button:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
 
-/* Banner */
+.pageInfo {
+  color: #ffffff;
+  font-weight: 600;
+  // padding: 0 12px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+}
 
+.viewerContainer:fullscreen {
+  background: #000000;
+}
+
+/* =========================================================
+   BANNER AND PAGE
+========================================================= */
 .banner {
   display: flex;
   align-items: center;
   gap: 18px;
   flex-wrap: wrap;
-  // background: linear-gradient(90deg, #012e7b, #0247aa);
   color: #013396;
   padding: 18px 24px;
-  border-radius: 0px 0px 20px 20px;
+  border-radius: 0 0 20px 20px;
 }
 
 .bannerIcon {
-  // width: 32px;
-  // height: 32px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 14px;
   display: flex;
@@ -396,16 +382,23 @@
   opacity: 0.9;
 }
 
-/* Card */
 .cardContainer {
+  width: 100%;
   padding: 20px 40px;
+  box-sizing: border-box;
 }
+
 .pageContainer {
   background: #f4f7fb;
 }
-/***** End blue banner *****/
 
-// backbutton
+.pagetitle {
+  font-size: 18px;
+  margin-bottom: 6px;
+  color: #222222;
+  line-height: 1.4;
+}
+
 .backIcon {
   width: 38px;
   height: 38px;
@@ -415,7 +408,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: #ffffff;
   transition: all 0.25s ease;
 
   &:hover {
@@ -427,80 +420,10 @@
     font-size: 1rem;
   }
 }
-.pagetitle {
-  font-size: 18px;
-  // font-weight: 700;
-  margin-bottom: 6px;
-  color: #222;
-  line-height: 1.4;
-}
-.previewContainer {
-  position: relative;
-  height: 190px;
-  // height: 265px;
-  background: #f5f7fa;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
 
-}
-.shareBtn {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: none;
-  background: linear-gradient(90deg, #012e7b, #0247aa);
-  color: #ffdc06;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-}
-.content {
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.badge {
-  display: inline-flex;
-  align-self: flex-start;
-  width: fit-content;
-  padding: 4px 12px;
-  background: #e8f1ff;
-  color: #0056a4;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-.date {
-  font-size: 13px;
-  color: #777;
-  // margin-bottom: 10px;
-}
-
-.description {
-  font-size: 13px;
-  color: #2d3a58;
-  margin-top: auto;
-
-  overflow: hidden;
-  display: -webkit-box;
-  // display: box;
-  -webkit-box-orient: vertical;
-
-  line-clamp: 4;
-  -webkit-line-clamp: 4;
-}
-/* Pagination */
-
+/* =========================================================
+   PAGINATION
+========================================================= */
 .paginationSection {
   display: flex;
   justify-content: space-between;
@@ -513,22 +436,19 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .pageSize {
-  width: 140px;
-}
-
-.pageInfo {
-  font-size: 14px;
-  color: #495057;
-  white-space: nowrap;
+  width: 150px;
+  max-width: 100%;
+  border-radius: 8px;
 }
 
 :global(.pagination .page-item.active .page-link) {
   background: #014abc !important;
   border-color: #014abc !important;
-  color: #fff !important;
+  color: #ffffff !important;
 }
 
 :global(.pagination .page-link) {
@@ -540,50 +460,261 @@
   color: #014abc !important;
 }
 
-.pageSize {
-  width: 150px;
-  border-radius: 8px;
-}
-/***** modal *****/
- 
+/* =========================================================
+   MODAL
+========================================================= */
 .floatingLabelStyle {
   color: #6e7174;
   font-size: 0.875rem;
   font-weight: 400;
   margin-bottom: 0.25rem;
 }
+
 .cancelBtn {
   border: 1px solid #013396 !important;
-  background: #fff !important;
+  background: #ffffff !important;
   color: #013396 !important;
 }
- 
+
 .primaryBtn {
   background: #013396 !important;
   border: 1px solid #013396 !important;
 }
- 
+
 :global(.ms-BasePicker-text) {
   border: 1px solid #ced4da;
   border-radius: 4px;
   min-height: 38px;
   padding: 6px 10px;
 }
- 
+
 :global(.ms-BasePicker-input) {
   font-size: 0.875rem;
   color: #6e7174;
 }
-/***** End modal *****/
 
-.author {
-  font-size: 12px;
-  color: #666;
-  margin-bottom: 2px;
-}
+/* =========================================================
+   WEB STORIES IMAGE
+========================================================= */
 .webStoiesImg {
   width: 80px !important;
   height: 72px !important;
   border-radius: 10px !important;
 }
- 
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+========================================================= */
+
+/* Laptop and smaller desktop screens */
+@media (max-width: 1199.98px) {
+  .container {
+    padding: 24px;
+  }
+
+  .cardContainer {
+    padding: 20px 24px;
+  }
+
+  .previewContainer {
+    height: 180px;
+  }
+
+  .flipbookWrapper {
+    max-width: 100%;
+    transform: scale(1);
+  }
+}
+
+/* Tablets and smaller laptops */
+@media (max-width: 991.98px) {
+  .container {
+    padding: 20px;
+  }
+
+  .cardContainer {
+    padding: 16px 20px;
+  }
+
+  .previewContainer {
+    height: 175px;
+  }
+
+  .shareBtn {
+    width: 38px;
+    height: 38px;
+    top: 8px;
+    right: 8px;
+  }
+
+  .flipbookCenter {
+    margin-top: 48px;
+  }
+
+  .toolbar {
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .toolbar button {
+    padding: 7px 9px;
+    min-width: 60px;
+  }
+}
+
+/* Mobile and small tablets */
+@media (max-width: 767.98px) {
+  .docFlipbook {
+    padding: 1em;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  .cardContainer {
+    padding: 14px 16px;
+  }
+
+  .previewContainer {
+    height: 180px;
+  }
+
+  .flipbookWrapper {
+    max-width: 100%;
+    transform: scale(1);
+  }
+
+  .flipbookCenter {
+    margin-top: 60px;
+    margin-bottom: 18px;
+  }
+
+  .viewerContainer {
+    padding: 12px;
+  }
+
+  .toolbar {
+    top: 5px;
+    gap: 6px;
+    padding: 6px;
+    max-width: 98%;
+  }
+
+  .toolbar button {
+    font-size: 12px;
+    padding: 6px 8px;
+    min-width: 56px;
+  }
+
+  .banner {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .paginationSection {
+    align-items: flex-start;
+  }
+
+  .pageInfo {
+    white-space: normal;
+  }
+}
+
+/* Phones */
+@media (max-width: 575.98px) {
+  .container {
+    padding: 12px;
+  }
+
+  .cardContainer {
+    padding: 12px;
+  }
+
+  .previewContainer {
+    height: 200px;
+  }
+
+  .content {
+    padding: 10px;
+  }
+
+  .title {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .shareBtn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .toolbar button {
+    flex: 1 1 40%;
+  }
+
+  .banner {
+    padding: 14px 12px;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .banner h3 {
+    font-size: 1.15rem;
+  }
+
+  .leftPagination {
+    width: 100%;
+  }
+
+  .pageSize {
+    width: 100%;
+    max-width: 180px;
+  }
+
+  .paginationSection {
+    gap: 10px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 359.98px) {
+  .container,
+  .cardContainer {
+    padding: 8px;
+  }
+
+  .previewContainer {
+    height: 170px;
+  }
+
+  .shareBtn {
+    width: 32px;
+    height: 32px;
+    top: 6px;
+    right: 6px;
+  }
+
+  .toolbar button {
+    min-width: 0;
+    font-size: 11px;
+    padding: 6px;
+  }
+}
+
+/* Reduce motion for users who request it */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .flipbookWrapper,
+  .backIcon {
+    transition: none;
+  }
+
+  .card:hover,
+  .backIcon:hover {
+    transform: none;
+  }
+}
